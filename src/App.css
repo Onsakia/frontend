@@ -1,0 +1,96 @@
+/* App-specific styles */
+
+/* Smooth scroll behavior for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure sections stack properly */
+main > section {
+  position: relative;
+}
+
+/* Pinned sections need explicit positioning */
+.section-pinned {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Flowing sections */
+.section-flowing {
+  position: relative;
+  width: 100%;
+}
+
+/* Image hover effects */
+.group:hover img {
+  transform: scale(1.02);
+}
+
+/* Card hover effects */
+.shadow-card {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.shadow-card:hover {
+  box-shadow: 0 24px 60px rgba(14, 26, 47, 0.15);
+}
+
+/* Button transitions */
+button, a {
+  transition: all 0.2s ease;
+}
+
+/* Form focus states */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #2F6BFF;
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.1);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 1024px) {
+  .heading-1 {
+    font-size: clamp(32px, 8vw, 48px);
+  }
+  
+  .heading-2 {
+    font-size: clamp(28px, 6vw, 36px);
+  }
+  
+  .section-pinned {
+    min-height: 100vh;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .heading-1 {
+    font-size: clamp(28px, 10vw, 40px);
+  }
+  
+  .heading-2 {
+    font-size: clamp(24px, 8vw, 32px);
+  }
+  
+  .body-text {
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
